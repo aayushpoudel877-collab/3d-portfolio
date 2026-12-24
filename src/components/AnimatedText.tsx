@@ -1,13 +1,14 @@
 // src/components/AnimatedText.tsx
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 interface AnimatedTextProps {
   text: string;
   className?: string;
+  style?: CSSProperties;
 }
 
-export default function AnimatedText({ text, className = '' }: AnimatedTextProps) {
+export default function AnimatedText({ text, className = '', style }: AnimatedTextProps) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -17,7 +18,7 @@ export default function AnimatedText({ text, className = '' }: AnimatedTextProps
   const characters = text.split('');
 
   return (
-    <p ref={containerRef} className={`relative ${className}`}>
+    <p ref={containerRef} className={`relative ${className}`} style={style}>
       {characters.map((char, i) => {
         const charStart = i / characters.length;
         const charEnd = (i + 1) / characters.length;
@@ -30,7 +31,7 @@ export default function AnimatedText({ text, className = '' }: AnimatedTextProps
 
         return (
           <span key={i} className="relative inline">
-            <span className="invisible">{char === ' ' ? '\u00A0' : char}</span>
+            <span className="invisible">{char}</span>
             <motion.span
               className="absolute inset-0 inline"
               style={{ opacity }}
